@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "nav"
+        "busqueda"
+        "main"
+        "footer";
+    min-height: 100vh;
+}
+
+.busqueda {
+    grid-area: busqueda;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    background: #eee;
+    padding: .8rem;
+    border-radius: .5rem;
+    margin: 1rem;
+}
+
+.menu {
+    display: none;
+}
+
+.nav {
+    grid-area: nav;
+    background-color: rgb(89, 24, 102);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+}
+
+.busqueda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    background: #eee;
+    padding: .8rem;
+    border-radius: .5rem;
+    margin-bottom: 1rem;
+    width: 95%;
+}
+
+.busqueda select {
+    padding: .3rem .5rem;
+    border-radius: .3rem;
+    border: 1px solid #aaa;
+}
+
+/* CARDS CONTENEDOR */
+.cards.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* LISTA */
+.cards.list {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CARD */
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: solid 1px #ddd;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.card p {
+    margin: .5rem 0;
+}
+
+.card button {
+    background: rgb(164, 44, 194);
+    color: white;
+    border: none;
+    padding: .5rem 1rem;
+    border-radius: .3rem;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: rgb(116, 116, 245);
+}
+
+/* ESTILO LISTA */
+.cards.list .card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+}
+
+.cards.list .card img {
+    width: 150px;
+    height: auto;
+    margin-right: 1rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    padding: 1rem;
+}
+
+.pagination a {
+    padding: .5rem .8rem;
+    border: 1px solid rgb(126, 125, 113);
+    border-radius: .3rem;
+    color: rgb(63, 95, 90);
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background: rgb(82, 235, 189);
+    color: white;
+}
+
+
+.footer {
+    grid-area: footer;
+    background-color: rgb(142, 60, 219);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+.footer i {
+    margin: 0 .5rem;
+    font-size: 1.2rem;
+}
+
+@media (min-width: 576px) {
+    .nav {
+        flex-direction: column;
+        justify-content: start;
+        gap: 50px;
+    }
+
+    .nav i {
+        display: none;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .grid-container {
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "nav busqueda"
+            "nav main"
+            "nav main"
+            "footer main";
+    }
+
+    .cards.grid {
+        grid-template-columns: repeat(3, 1fr);
+        height: 90%;
+    }
+}
